@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IQC 进料检验单新增</title>
+<style>
+:root{font-family:Inter,"Microsoft YaHei",sans-serif;color:#24324a;background:#f3f6fa;font-size:14px}*{box-sizing:border-box}body{margin:0}header{height:68px;background:#fff;border-bottom:1px solid #e4eaf2;display:flex;align-items:center;padding:0 40px;gap:12px}.logo{background:#2563eb;color:white;padding:8px;border-radius:9px;font-weight:700}header strong{font-size:16px}header span:last-child{margin-left:auto;color:#8490a3;font-size:12px}main{max-width:1040px;margin:36px auto;padding:0 24px}.crumb{color:#8793a5;font-size:12px;margin-bottom:24px}h1{font-size:26px;margin:0 0 10px;letter-spacing:.5px}.subtitle{color:#7c889b;margin:0 0 26px}.card{background:white;border:1px solid #e1e7ef;border-radius:12px;box-shadow:0 4px 20px #203a6010;overflow:hidden}.card-head{padding:22px 28px;border-bottom:1px solid #edf0f5;display:flex;align-items:center;justify-content:space-between}.card-head strong{font-size:16px}.badge{font-size:12px;background:#eff4ff;color:#386ad1;border-radius:20px;padding:6px 12px}.body{padding:34px 28px 18px}.row{display:grid;grid-template-columns:100px minmax(0,420px);gap:16px;align-items:start;margin-bottom:26px}label.field{padding-top:12px;text-align:right;color:#536078}.required{color:#ed5264;margin-right:5px}input[type=text],select{width:100%;height:42px;border:1px solid #d5deea;border-radius:6px;background:white;padding:0 12px;font:inherit;color:#24324a;outline:none;transition:.15s}input::placeholder{color:#a1acbb}input:focus,select:focus{border-color:#5283f0;box-shadow:0 0 0 3px #2563eb12}input[aria-invalid=true],select[aria-invalid=true]{border-color:#e35061}.error{color:#db3c51;font-size:12px;margin-top:7px;min-height:0}.hint{color:#97a1b1;font-size:12px;margin-top:8px}.radios{display:flex;gap:30px;align-items:center;height:42px}.radios label{display:flex;align-items:center;gap:7px;cursor:pointer}input[type=radio]{accent-color:#2563eb;width:16px;height:16px}.footer{border-top:1px solid #edf0f5;padding:20px 28px;display:flex;align-items:center;gap:12px;background:#fcfdff}button{height:40px;min-width:90px;padding:0 22px;border:1px solid #d5deea;border-radius:6px;background:white;color:#46546b;font:inherit;cursor:pointer}button:hover{background:#f2f5fa}.primary{color:white;background:#2563eb;border-color:#2563eb}.primary:hover{background:#1d4ed8}.footer small{margin-left:auto;color:#98a2b2}.note{color:#929db0;font-size:12px;margin:18px 4px}dialog{width:380px;max-width:calc(100% - 32px);border:0;border-radius:12px;padding:28px;box-shadow:0 24px 80px #172f5140}dialog::backdrop{background:#17263d65}dialog h2{font-size:18px;margin:0 0 18px}dialog p{line-height:1.8;color:#69768b;margin-bottom:24px}dialog .actions{text-align:right}@media(max-width:600px){header{padding:0 20px}main{margin:24px auto;padding:0 16px}.body{padding:24px 20px}.row{grid-template-columns:1fr;gap:8px;margin-bottom:22px}label.field{text-align:left;padding:0}.footer{padding:20px}.footer small{display:none}}
+</style>
+</head>
+<body>
+<header><span class="logo">Q</span><strong>质量管理</strong><span>IQC · 进料检验</span></header>
+<main>
+<div class="crumb">质量管理 / 进料检验 / 新增检验单</div>
+<h1>IQC 进料检验单新增</h1>
+<p class="subtitle">录入来料检验信息，完成检验后提交审核。</p>
+<form class="card" id="iqcForm" novalidate>
+<div class="card-head"><strong>基本检验信息</strong><span class="badge" id="status" role="status">新建单据</span></div>
+<div class="body">
+<div class="row"><label class="field" for="sel_supplier"><span class="required">*</span>供应商</label><div><select id="sel_supplier" required aria-describedby="supplierError"><option value="">请选择供应商</option><option value="s001">华盛电子有限公司</option><option value="s002">精诚精密制造有限公司</option><option value="s003">恒远材料科技有限公司</option></select><div class="error" id="supplierError" aria-live="polite"></div></div></div>
+<div class="row"><label class="field" for="txt_materialCode"><span class="required">*</span>物料编码</label><div><input id="txt_materialCode" type="text" placeholder="请输入物料编码" required aria-describedby="materialError"><div class="error" id="materialError" aria-live="polite"></div></div></div>
+<div class="row"><label class="field" for="txt_inQty"><span class="required">*</span>来料数量</label><div><input id="txt_inQty" type="text" inputmode="decimal" placeholder="请输入大于 0 的数字" required aria-describedby="qtyError qtyHint"><div class="error" id="qtyError" aria-live="polite"></div><div class="hint" id="qtyHint">支持整数和小数</div></div></div>
+<div class="row"><label class="field" id="resultLabel">检验结果</label><div class="radios" role="radiogroup" aria-labelledby="resultLabel"><label><input type="radio" id="radio_pass" name="result" value="合格">合格</label><label><input type="radio" id="radio_fail" name="result" value="不合格">不合格</label></div></div>
+</div>
+<div class="footer"><button type="button" id="btn_save">保存</button><button type="submit" class="primary" id="btn_submit">提交</button><small><span class="required">*</span>为必填项</small></div>
+</form>
+<p class="note">交互原型 · 供应商为示例数据，暂存仅保存在当前浏览器，提交仅演示流程。</p>
+</main>
+<dialog id="panel_tip" aria-labelledby="tipTitle" aria-describedby="lbl_tipMessage"><h2 id="tipTitle">操作提示</h2><p id="lbl_tipMessage"></p><div class="actions"><button class="primary" id="btn_tipConfirm">确定</button></div></dialog>
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const fields = [ ['sel_supplier','supplierError'], ['txt_materialCode','materialError'], ['txt_inQty','qtyError'] ];
+ let saveFlag = false;
+ const draftKey = 'iqc-prototype-draft-v1';
+ function validate(id) {
+   const el = $(id), value = el.value.trim();
+   let error = '';
+   if(id === 'sel_supplier' && !value) error = '请选择供应商';
+   if(id === 'txt_materialCode' && !value) error = '请输入物料编码';
+   if(id === 'txt_inQty' && (!/^\d+(\.\d+)?$/.test(value) || !Number.isFinite(Number(value)) || Number(value) <= 0)) error = '来料数量必须为大于0的数字';
+   $(fields.find(pair => pair[0] === id)[1]).textContent = error;
+   el.setAttribute('aria-invalid', String(Boolean(error)));
+   return !error;
+ }
+ function tip(message) { $('lbl_tipMessage').textContent = message; $('panel_tip').showModal(); }
+ function check() {
+   const results = fields.map(([id]) => validate(id));
+   if(results.every(Boolean)) return true;
+   tip('请完善必填字段，并检查来料数量');
+   $('panel_tip').addEventListener('close', () => $(fields[results.indexOf(false)][0]).focus(), {once:true});
+   return false;
+ }
+ function data() { return {supplier:$('sel_supplier').value, materialCode:$('txt_materialCode').value.trim(), inQty:$('txt_inQty').value.trim(), result:document.querySelector('input[name=result]:checked')?.value || ''}; }
+ fields.forEach(([id]) => $(id).addEventListener(id === 'sel_supplier' ? 'change' : 'blur', () => validate(id)));
+ $('btn_save').addEventListener('click', () => {
+   if(!check()) return;
+   try { localStorage.setItem(draftKey, JSON.stringify(data())); }
+   catch { tip('暂存失败：浏览器未允许本地存储，请检查浏览器设置后重试。'); return; }
+   saveFlag = true; $('status').textContent = '已暂存'; tip('保存成功，单据暂存');
+ });
+ $('iqcForm').addEventListener('submit', event => {
+   event.preventDefault(); if(!check()) return;
+   try { localStorage.removeItem(draftKey); } catch {}
+   saveFlag = false; $('status').textContent = '待审核'; tip('提交成功，单据进入审核流程');
+ });
+ $('btn_tipConfirm').addEventListener('click', () => $('panel_tip').close());
+ $('iqcForm').reset();
+})();
+</script>
+</body>
+</html>
